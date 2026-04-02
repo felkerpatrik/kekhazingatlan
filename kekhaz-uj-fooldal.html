@@ -1,0 +1,938 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>KÉKHÁZ | Ingatlanszakértő és értékbecslő Biatorbágyon</title>
+  <meta name="description" content="Dudits Zsuzsanna ingatlanszakértő és értékbecslő Biatorbágyon és környékén. Eladás, bérbeadás, értékbecslés, jogi és szakmai háttér, teljes körű kíséret az ingatlanügylet során.">
+  <style>
+    :root{
+      --bg:#f5f7fb;
+      --surface:#ffffff;
+      --surface-2:#eef3fb;
+      --text:#11233f;
+      --muted:#55657f;
+      --line:#d9e2f0;
+      --primary:#163f74;
+      --primary-2:#225da8;
+      --accent:#cda95d;
+      --shadow:0 18px 40px rgba(17,35,63,.08);
+      --radius:20px;
+      --radius-sm:14px;
+      --container:1180px;
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{
+      margin:0;
+      font-family:Inter,Arial,Helvetica,sans-serif;
+      background:var(--bg);
+      color:var(--text);
+      line-height:1.6;
+    }
+    a{color:inherit;text-decoration:none}
+    img{max-width:100%;display:block}
+    .container{
+      width:min(var(--container),calc(100% - 40px));
+      margin:0 auto;
+    }
+    .btn{
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      gap:10px;
+      min-height:52px;
+      padding:0 24px;
+      border-radius:999px;
+      font-weight:700;
+      font-size:15px;
+      transition:.25s ease;
+      border:1px solid transparent;
+      cursor:pointer;
+    }
+    .btn-primary{
+      background:var(--primary);
+      color:#fff;
+      box-shadow:var(--shadow);
+    }
+    .btn-primary:hover{background:var(--primary-2);transform:translateY(-1px)}
+    .btn-secondary{
+      background:#fff;
+      color:var(--primary);
+      border-color:var(--line);
+    }
+    .btn-secondary:hover{border-color:var(--primary);transform:translateY(-1px)}
+    .badge{
+      display:inline-flex;
+      align-items:center;
+      gap:8px;
+      padding:9px 14px;
+      border-radius:999px;
+      background:rgba(255,255,255,.18);
+      border:1px solid rgba(255,255,255,.28);
+      color:#fff;
+      font-size:14px;
+      backdrop-filter: blur(8px);
+    }
+    .topbar{
+      background:var(--primary);
+      color:#fff;
+      font-size:14px;
+    }
+    .topbar-inner{
+      min-height:48px;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:18px;
+      flex-wrap:wrap;
+      padding:8px 0;
+    }
+    .topbar-group{
+      display:flex;
+      align-items:center;
+      gap:18px;
+      flex-wrap:wrap;
+    }
+    .site-header{
+      position:sticky;
+      top:0;
+      z-index:40;
+      background:rgba(245,247,251,.92);
+      backdrop-filter: blur(14px);
+      border-bottom:1px solid rgba(217,226,240,.7);
+    }
+    .header-inner{
+      min-height:84px;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:22px;
+    }
+    .logo{
+      display:flex;
+      align-items:center;
+      gap:14px;
+      font-weight:800;
+      letter-spacing:.06em;
+      color:var(--primary);
+    }
+    .logo-mark{
+      width:46px;
+      height:46px;
+      border-radius:14px;
+      background:linear-gradient(135deg,var(--primary),#0f2f58);
+      color:#fff;
+      display:grid;
+      place-items:center;
+      font-size:20px;
+      box-shadow:var(--shadow);
+    }
+    .logo small{
+      display:block;
+      font-size:12px;
+      font-weight:600;
+      letter-spacing:.12em;
+      color:var(--muted);
+    }
+    .nav{
+      display:flex;
+      align-items:center;
+      gap:26px;
+      flex-wrap:wrap;
+      font-size:15px;
+      font-weight:600;
+      color:var(--muted);
+    }
+    .nav a:hover{color:var(--primary)}
+    .hero{
+      position:relative;
+      overflow:hidden;
+      background:
+        radial-gradient(circle at top left, rgba(205,169,93,.16), transparent 30%),
+        radial-gradient(circle at right center, rgba(34,93,168,.18), transparent 34%),
+        linear-gradient(180deg,#17385f 0%, #122b49 100%);
+      color:#fff;
+      padding:86px 0 72px;
+    }
+    .hero-grid{
+      display:grid;
+      grid-template-columns:1.1fr .9fr;
+      gap:34px;
+      align-items:center;
+    }
+    .hero h1{
+      margin:18px 0 16px;
+      font-size:clamp(34px,5.6vw,62px);
+      line-height:1.06;
+      letter-spacing:-.03em;
+    }
+    .hero p{
+      margin:0 0 28px;
+      font-size:18px;
+      max-width:720px;
+      color:rgba(255,255,255,.88);
+    }
+    .hero-actions{
+      display:flex;
+      flex-wrap:wrap;
+      gap:14px;
+      margin-bottom:30px;
+    }
+    .hero-stats{
+      display:grid;
+      grid-template-columns:repeat(3,1fr);
+      gap:14px;
+    }
+    .stat{
+      background:rgba(255,255,255,.08);
+      border:1px solid rgba(255,255,255,.14);
+      border-radius:18px;
+      padding:18px;
+      backdrop-filter: blur(10px);
+    }
+    .stat strong{
+      display:block;
+      font-size:26px;
+      line-height:1;
+      margin-bottom:8px;
+      color:#fff;
+    }
+    .hero-card{
+      background:rgba(255,255,255,.96);
+      color:var(--text);
+      border-radius:28px;
+      padding:28px;
+      box-shadow:0 24px 60px rgba(0,0,0,.16);
+    }
+    .hero-card h2{
+      margin:0 0 8px;
+      font-size:28px;
+      line-height:1.1;
+      color:var(--primary);
+    }
+    .hero-card p{
+      margin:0 0 20px;
+      color:var(--muted);
+      font-size:16px;
+    }
+    .mini-list{
+      display:grid;
+      gap:12px;
+      margin:22px 0 0;
+    }
+    .mini-item{
+      display:grid;
+      grid-template-columns:auto 1fr;
+      gap:12px;
+      align-items:flex-start;
+      padding:14px 16px;
+      border-radius:16px;
+      background:var(--surface-2);
+      border:1px solid var(--line);
+    }
+    .mini-icon{
+      width:34px;
+      height:34px;
+      border-radius:12px;
+      display:grid;
+      place-items:center;
+      background:#fff;
+      color:var(--primary);
+      font-size:18px;
+      border:1px solid var(--line);
+      flex-shrink:0;
+    }
+    .section{
+      padding:82px 0;
+    }
+    .section-header{
+      margin-bottom:32px;
+      max-width:800px;
+    }
+    .eyebrow{
+      display:inline-block;
+      margin-bottom:12px;
+      color:var(--primary-2);
+      text-transform:uppercase;
+      letter-spacing:.14em;
+      font-size:12px;
+      font-weight:800;
+    }
+    .section h2{
+      margin:0 0 12px;
+      font-size:clamp(30px,4vw,46px);
+      line-height:1.08;
+      letter-spacing:-.03em;
+    }
+    .section p.lead{
+      margin:0;
+      font-size:18px;
+      color:var(--muted);
+    }
+    .grid-3{
+      display:grid;
+      grid-template-columns:repeat(3,1fr);
+      gap:22px;
+    }
+    .card{
+      background:var(--surface);
+      border:1px solid var(--line);
+      border-radius:var(--radius);
+      padding:26px;
+      box-shadow:var(--shadow);
+    }
+    .card h3{
+      margin:0 0 10px;
+      font-size:21px;
+      line-height:1.2;
+    }
+    .card p{
+      margin:0;
+      color:var(--muted);
+    }
+    .icon{
+      width:52px;
+      height:52px;
+      border-radius:16px;
+      display:grid;
+      place-items:center;
+      margin-bottom:18px;
+      background:linear-gradient(135deg,#edf3fb,#ffffff);
+      border:1px solid var(--line);
+      color:var(--primary);
+      font-size:22px;
+    }
+    .split{
+      display:grid;
+      grid-template-columns:.95fr 1.05fr;
+      gap:28px;
+      align-items:start;
+    }
+    .panel{
+      background:var(--surface);
+      border:1px solid var(--line);
+      border-radius:28px;
+      padding:34px;
+      box-shadow:var(--shadow);
+    }
+    .feature-list{
+      display:grid;
+      gap:16px;
+      margin-top:20px;
+    }
+    .feature{
+      display:grid;
+      grid-template-columns:auto 1fr;
+      gap:14px;
+      align-items:flex-start;
+      padding:16px 18px;
+      border-radius:18px;
+      background:var(--surface-2);
+      border:1px solid var(--line);
+    }
+    .feature strong{display:block;margin-bottom:4px}
+    .check{
+      width:30px;
+      height:30px;
+      border-radius:10px;
+      display:grid;
+      place-items:center;
+      background:var(--primary);
+      color:#fff;
+      font-size:15px;
+      margin-top:2px;
+    }
+    .steps{
+      display:grid;
+      gap:16px;
+    }
+    .step{
+      display:grid;
+      grid-template-columns:auto 1fr;
+      gap:16px;
+      align-items:flex-start;
+      padding:18px;
+      border-radius:18px;
+      background:var(--surface);
+      border:1px solid var(--line);
+      box-shadow:var(--shadow);
+    }
+    .step-number{
+      width:42px;
+      height:42px;
+      border-radius:14px;
+      display:grid;
+      place-items:center;
+      background:var(--primary);
+      color:#fff;
+      font-weight:800;
+    }
+    .step h3{
+      margin:0 0 6px;
+      font-size:20px;
+    }
+    .step p{
+      margin:0;
+      color:var(--muted);
+    }
+    .cta-band{
+      background:linear-gradient(135deg,#163f74,#0f2f58);
+      color:#fff;
+      border-radius:32px;
+      padding:34px;
+      box-shadow:var(--shadow);
+      display:grid;
+      grid-template-columns:1.2fr .8fr;
+      gap:22px;
+      align-items:center;
+    }
+    .cta-band h3{
+      margin:0 0 10px;
+      font-size:34px;
+      line-height:1.08;
+      letter-spacing:-.03em;
+    }
+    .cta-band p{
+      margin:0;
+      color:rgba(255,255,255,.86);
+      font-size:17px;
+    }
+    .button-stack{
+      display:flex;
+      flex-wrap:wrap;
+      gap:12px;
+      justify-content:flex-end;
+    }
+    .button-stack .btn-secondary{
+      background:rgba(255,255,255,.1);
+      color:#fff;
+      border-color:rgba(255,255,255,.2);
+    }
+    .button-stack .btn-secondary:hover{border-color:#fff}
+    .areas{
+      display:grid;
+      grid-template-columns:repeat(3,1fr);
+      gap:22px;
+    }
+    .area-card{
+      position:relative;
+      overflow:hidden;
+      min-height:250px;
+      border-radius:26px;
+      padding:28px;
+      background:linear-gradient(180deg,#1d467d 0%, #122b49 100%);
+      color:#fff;
+      box-shadow:var(--shadow);
+    }
+    .area-card:nth-child(2){background:linear-gradient(180deg,#204f8f 0%, #163a66 100%)}
+    .area-card:nth-child(3){background:linear-gradient(180deg,#5b4a2f 0%, #2d2418 100%)}
+    .area-card h3{
+      margin:0 0 12px;
+      font-size:26px;
+      line-height:1.12;
+    }
+    .area-card p{
+      margin:0 0 18px;
+      color:rgba(255,255,255,.88);
+    }
+    .link-row{
+      display:flex;
+      flex-wrap:wrap;
+      gap:10px;
+    }
+    .pill{
+      display:inline-flex;
+      align-items:center;
+      min-height:38px;
+      padding:0 14px;
+      border-radius:999px;
+      background:rgba(255,255,255,.12);
+      border:1px solid rgba(255,255,255,.16);
+      color:#fff;
+      font-size:14px;
+      font-weight:600;
+    }
+    .contact-grid{
+      display:grid;
+      grid-template-columns:1.05fr .95fr;
+      gap:24px;
+      align-items:start;
+    }
+    .contact-card{
+      background:var(--surface);
+      border:1px solid var(--line);
+      border-radius:28px;
+      padding:32px;
+      box-shadow:var(--shadow);
+    }
+    .contact-list{
+      display:grid;
+      gap:14px;
+      margin-top:18px;
+    }
+    .contact-item{
+      display:grid;
+      grid-template-columns:auto 1fr;
+      gap:14px;
+      align-items:flex-start;
+      padding:16px 18px;
+      background:var(--surface-2);
+      border-radius:18px;
+      border:1px solid var(--line);
+    }
+    .contact-item strong{
+      display:block;
+      margin-bottom:3px;
+    }
+    .contact-cta{
+      display:flex;
+      flex-wrap:wrap;
+      gap:12px;
+      margin-top:22px;
+    }
+    .quote{
+      border-left:4px solid var(--accent);
+      padding-left:18px;
+      margin:22px 0 0;
+      color:var(--muted);
+      font-size:17px;
+    }
+    .footer{
+      padding:34px 0 46px;
+      color:var(--muted);
+      font-size:14px;
+    }
+    .footer-inner{
+      display:flex;
+      justify-content:space-between;
+      gap:18px;
+      flex-wrap:wrap;
+      padding-top:22px;
+      border-top:1px solid var(--line);
+    }
+    @media (max-width: 1080px){
+      .hero-grid,.split,.contact-grid,.cta-band{grid-template-columns:1fr}
+      .button-stack{justify-content:flex-start}
+    }
+    @media (max-width: 920px){
+      .grid-3,.areas{grid-template-columns:1fr 1fr}
+      .hero-stats{grid-template-columns:1fr}
+      .nav{display:none}
+      .header-inner{min-height:74px}
+    }
+    @media (max-width: 640px){
+      .container{width:min(var(--container),calc(100% - 26px))}
+      .hero{padding:70px 0 54px}
+      .section{padding:66px 0}
+      .grid-3,.areas{grid-template-columns:1fr}
+      .panel,.card,.hero-card,.contact-card,.cta-band{padding:24px}
+      .topbar-inner{align-items:flex-start}
+      .hero-actions,.contact-cta,.button-stack{flex-direction:column;align-items:stretch}
+      .btn{width:100%}
+    }
+  </style>
+</head>
+<body>
+  <div class="topbar">
+    <div class="container topbar-inner">
+      <div class="topbar-group">
+        <a href="tel:+36703361109">+36 70 336 1109</a>
+        <a href="mailto:info@kekhazingatlan.com">info@kekhazingatlan.com</a>
+      </div>
+      <div class="topbar-group">
+        <span>2051 Biatorbágy, Horhos utca 4.</span>
+      </div>
+    </div>
+  </div>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="logo" href="#top">
+        <span class="logo-mark">K</span>
+        <span>
+          KÉKHÁZ
+          <small>ingatlanszakértő és értékbecslés</small>
+        </span>
+      </a>
+      <nav class="nav" aria-label="Fő navigáció">
+        <a href="#szolgaltatasok">Szolgáltatások</a>
+        <a href="#miert-en">Miért engem válasszon</a>
+        <a href="#folyamat">Folyamat</a>
+        <a href="#teruletek">Területek</a>
+        <a href="#kapcsolat">Kapcsolat</a>
+      </nav>
+      <a class="btn btn-primary" href="#ertekbecsles">Értékbecslést kérek</a>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <span class="badge">„Az otthon nem egy hely, hanem egy érzés”</span>
+          <h1>Ingatlanértékesítés és értékbecslés Biatorbágyon és környékén, több mint két évtizedes tapasztalattal</h1>
+          <p>Dudits Zsuzsanna ingatlanszakértőként és értékbecslőként abban segít, hogy ingatlanügye biztonságosan, átgondoltan és eredményesen haladjon végig az első döntéstől a birtokbaadásig.</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#ertekbecsles">Ingyenes első kapcsolatfelvétel</a>
+            <a class="btn btn-secondary" href="#kapcsolat">Közvetlen kapcsolat</a>
+          </div>
+          <div class="hero-stats">
+            <div class="stat">
+              <strong>2000</strong>
+              <span>Ekkor szerezte meg ingatlanközvetítői és értékbecslői végzettségét</span>
+            </div>
+            <div class="stat">
+              <strong>20+ év</strong>
+              <span>Aktív szakmai tapasztalat az ingatlanpiacon</span>
+            </div>
+            <div class="stat">
+              <strong>10+ év</strong>
+              <span>Önkormányzati ingatlanértékelések készítése hivatalos célra</span>
+            </div>
+          </div>
+        </div>
+        <div class="hero-card" id="ertekbecsles">
+          <h2>Eladna, bérbe adna vagy pontos értékre van szüksége?</h2>
+          <p>A jó döntés az elején kezdődik. A reális ármeghatározás, a jogi háttér ellenőrzése és a megfelelő értékesítési stratégia közvetlenül befolyásolja az eredményt.</p>
+          <a class="btn btn-primary" href="tel:+36703361109">Hívom most: +36 70 336 1109</a>
+          <div class="mini-list">
+            <div class="mini-item">
+              <div class="mini-icon">⌂</div>
+              <div>
+                <strong>Eladás és bérbeadás</strong>
+                <div>Lakások, családi házak, kereskedelmi ingatlanok, iparterületek, mezőgazdasági és külterületi ingatlanok.</div>
+              </div>
+            </div>
+            <div class="mini-item">
+              <div class="mini-icon">≋</div>
+              <div>
+                <strong>Értékbecslés</strong>
+                <div>Piaci ár meghatározása, hivatalos értékbecslés, céges ingatlanok forgalmi értéke könyvviteli célra.</div>
+              </div>
+            </div>
+            <div class="mini-item">
+              <div class="mini-icon">✓</div>
+              <div>
+                <strong>Teljes körű kíséret</strong>
+                <div>A tárgyalásoktól és egyeztetésektől a szerződéskötésen át a birtokbaadásig.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="szolgaltatasok">
+      <div class="container">
+        <div class="section-header">
+          <span class="eyebrow">Szolgáltatások</span>
+          <h2>Nem csak hirdetésfeladás, hanem teljes szakmai támogatás</h2>
+          <p class="lead">Az ingatlanpiac bizonytalan környezetében a tapasztalat, a piacismeret és a higgadt döntéshozatal közvetlen előnyt jelent. Ezért a szolgáltatás itt nem adminisztráció, hanem valódi szakmai vezetés.</p>
+        </div>
+        <div class="grid-3">
+          <article class="card">
+            <div class="icon">◎</div>
+            <h3>Komplex tanácsadás</h3>
+            <p>Segítség az ingatlan további hasznosításával, eladásával vagy bérbeadásával kapcsolatban, hogy az Ön számára legkedvezőbb megoldás szülessen.</p>
+          </article>
+          <article class="card">
+            <div class="icon">△</div>
+            <h3>Felkészítés az értékesítésre</h3>
+            <p>Helyszíni felmérés alapján javaslat készül azokra a változtatásokra, amelyek gyorsabb és eredményesebb értékesítést támogatnak.</p>
+          </article>
+          <article class="card">
+            <div class="icon">§</div>
+            <h3>Jogi háttér ellenőrzése</h3>
+            <p>Az ingatlan jogi helyzetének vizsgálata és szükség esetén segítség az ügyintézésben.</p>
+          </article>
+          <article class="card">
+            <div class="icon">◈</div>
+            <h3>Széles vevőkör elérése</h3>
+            <p>Az ingatlan aktív ajánlása meglévő, komoly érdeklődőkből álló ügyfélkör számára.</p>
+          </article>
+          <article class="card">
+            <div class="icon">⇄</div>
+            <h3>Teljes körű kíséret</h3>
+            <p>A tárgyalásoktól a szerződéskötésen át egészen a birtokbaadásig végigkísért, kontrollált folyamat.</p>
+          </article>
+          <article class="card">
+            <div class="icon">₿</div>
+            <h3>Reális ármeghatározás</h3>
+            <p>Értékbecslői szemlélet alapján kialakított optimális piaci ár, szükség esetén hivatalos értékbecsléssel.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="miert-en">
+      <div class="container split">
+        <div class="panel">
+          <span class="eyebrow">Miért engem válasszon</span>
+          <h2>Tapasztalat, piacismeret, szakmai nyugalom</h2>
+          <p class="lead">Dudits Zsuzsanna 2000 óta dolgozik aktívan az ingatlanszakmában. Megtapasztalta a növekedési időszakokat és a válsághelyzeteket is, így nem elméleti, hanem gyakorlati alapokon dolgozik.</p>
+          <div class="feature-list">
+            <div class="feature">
+              <div class="check">✓</div>
+              <div>
+                <strong>Budapesti és agglomerációs tapasztalat</strong>
+                <span>Lakások, családi házak és kereskedelmi ingatlanok Budapesten, valamint családi házak, iparterületek, mezőgazdasági és külterületi ingatlanok az agglomerációban, különösen Biatorbágy térségében.</span>
+              </div>
+            </div>
+            <div class="feature">
+              <div class="check">✓</div>
+              <div>
+                <strong>Hivatalos értékbecslési háttér</strong>
+                <span>Vállalkozások részére céges ingatlanok forgalmi értékének meghatározása, valamint közel tíz éve önkormányzati ingatlanértékelések készítése.</span>
+              </div>
+            </div>
+            <div class="feature">
+              <div class="check">✓</div>
+              <div>
+                <strong>Megoldásközpontú szemlélet</strong>
+                <span>A fókusz nem a problémák felsorolásán, hanem a működő megoldások megtalálásán és végigvitelén van.</span>
+              </div>
+            </div>
+          </div>
+          <p class="quote">„Hiszek abban, hogy problémák helyett megoldásokban kell gondolkodni.”</p>
+        </div>
+        <div class="panel">
+          <span class="eyebrow">Szakmai háttér</span>
+          <h2>Megbízható partnerhálózat az ügylet mögött</h2>
+          <p class="lead">Az ingatlanügyletek minden lépése akkor lesz valóban biztonságos és átlátható, ha a szükséges szakértői háttér rendelkezésre áll.</p>
+          <div class="feature-list">
+            <div class="feature">
+              <div class="check">✓</div>
+              <div>
+                <strong>Energetikai tanúsítvány</strong>
+                <span>Segítség a szükséges dokumentáció elkészítésében.</span>
+              </div>
+            </div>
+            <div class="feature">
+              <div class="check">✓</div>
+              <div>
+                <strong>Kedvezményes jogi ügyintézés</strong>
+                <span>Támogatás a szerződéses és ügyviteli folyamatok során.</span>
+              </div>
+            </div>
+            <div class="feature">
+              <div class="check">✓</div>
+              <div>
+                <strong>Bankfüggetlen hitelügyintézés</strong>
+                <span>Szakmai segítség a finanszírozási oldal átlátásához.</span>
+              </div>
+            </div>
+            <div class="feature">
+              <div class="check">✓</div>
+              <div>
+                <strong>Építész és statikus szakértő</strong>
+                <span>Szükség esetén további szakemberek bevonása.</span>
+              </div>
+            </div>
+            <div class="feature">
+              <div class="check">✓</div>
+              <div>
+                <strong>Speciális jogi és szakmai ismeretek</strong>
+                <span>Átminősítések, belterületbe vonások és kifüggesztések menetének ismerete.</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="folyamat">
+      <div class="container">
+        <div class="section-header">
+          <span class="eyebrow">Folyamat</span>
+          <h2>Így halad végig az ügylet felesleges körök nélkül</h2>
+          <p class="lead">A rendezetlen, kapkodó értékesítés pénzbe kerül. A jól felépített folyamat időt spórol, csökkenti a kockázatot, és jobb tárgyalási pozíciót teremt.</p>
+        </div>
+        <div class="steps">
+          <div class="step">
+            <div class="step-number">1</div>
+            <div>
+              <h3>Első egyeztetés és helyzetfelmérés</h3>
+              <p>Az ingatlan és az ügyfél céljainak megismerése, az értékesítés vagy bérbeadás kiindulási helyzetének feltérképezése.</p>
+            </div>
+          </div>
+          <div class="step">
+            <div class="step-number">2</div>
+            <div>
+              <h3>Reális ármeghatározás és stratégia</h3>
+              <p>Értékbecslői szemlélet alapján kialakított piaci ár és a várható legjobb értékesítési vagy hasznosítási irány meghatározása.</p>
+            </div>
+          </div>
+          <div class="step">
+            <div class="step-number">3</div>
+            <div>
+              <h3>Jogi és szakmai háttér ellenőrzése</h3>
+              <p>Az ingatlan jogi helyzetének áttekintése, a szükséges dokumentáció és szakértői háttér előkészítése.</p>
+            </div>
+          </div>
+          <div class="step">
+            <div class="step-number">4</div>
+            <div>
+              <h3>Értékesítés, egyeztetések, tárgyalások</h3>
+              <p>Az ingatlan aktív ajánlása, érdeklődők kezelése, tárgyalási támogatás és a folyamat kontroll alatt tartása.</p>
+            </div>
+          </div>
+          <div class="step">
+            <div class="step-number">5</div>
+            <div>
+              <h3>Szerződéskötés és birtokbaadás</h3>
+              <p>A felek végigkísérése a megállapodástól a lezárásig, hogy az ügylet ne csak létrejöjjön, hanem rendben le is záruljon.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="cta-band">
+          <div>
+            <h3>Nem biztos abban, hogy mennyit ér valójában az ingatlana?</h3>
+            <p>Egy rosszul belőtt ár hónapokat és komoly pénzt vihet el. A reális értékbecslés nem felesleges kiadás, hanem döntési előny.</p>
+          </div>
+          <div class="button-stack">
+            <a class="btn btn-primary" href="tel:+36703361109">Telefonos egyeztetés</a>
+            <a class="btn btn-secondary" href="mailto:info@kekhazingatlan.com">Email küldése</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="teruletek">
+      <div class="container">
+        <div class="section-header">
+          <span class="eyebrow">Területek</span>
+          <h2>Tiszta fókusz: Biatorbágy és környéke, kiegészítve speciális irányokkal</h2>
+          <p class="lead">Az oldal fő értékajánlata a helyi és agglomerációs szakértelem. Emellett elérhetők budapesti és spanyolországi ingatlanlehetőségek is.</p>
+        </div>
+        <div class="areas">
+          <article class="area-card">
+            <h3>Biatorbágy és agglomeráció</h3>
+            <p>Biatorbágy térségében családi házak, iparterületek, mezőgazdasági és külterületi ingatlanok eladásában és bérbeadásában nyújt támogatást.</p>
+            <div class="link-row">
+              <span class="pill">Biatorbágy</span>
+              <span class="pill">Családi házak</span>
+              <span class="pill">Iparterületek</span>
+            </div>
+          </article>
+          <article class="area-card">
+            <h3>Budapest</h3>
+            <p>Elsősorban lakások, családi házak és kereskedelmi ingatlanok értékesítésével foglalkozik budapesti területeken.</p>
+            <div class="link-row">
+              <span class="pill">Lakások</span>
+              <span class="pill">Családi házak</span>
+              <span class="pill">Kereskedelmi ingatlanok</span>
+            </div>
+          </article>
+          <article class="area-card">
+            <h3>Spanyol ingatlanok</h3>
+            <p>A jelenlegi weboldalon külön szekcióban szerepelnek spanyolországi ingatlanok, ezen belül Costa del Sol és Costa Blanca területei.</p>
+            <div class="link-row">
+              <span class="pill">Costa del Sol</span>
+              <span class="pill">Costa Blanca</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="kapcsolat">
+      <div class="container contact-grid">
+        <div class="contact-card">
+          <span class="eyebrow">Kapcsolat</span>
+          <h2>Beszéljük meg az ingatlan helyzetét és a következő jó lépést</h2>
+          <p class="lead">Az első kapcsolatfelvétel célja nem a nyomásgyakorlás, hanem a tiszta helyzetkép: mit érdemes most tenni, milyen ár reális, és mi a legjobb irány az adott ingatlan esetében.</p>
+          <div class="contact-list">
+            <div class="contact-item">
+              <div class="mini-icon">☎</div>
+              <div>
+                <strong>Telefon</strong>
+                <a href="tel:+36703361109">+36 70 336 1109</a>
+              </div>
+            </div>
+            <div class="contact-item">
+              <div class="mini-icon">✉</div>
+              <div>
+                <strong>Email</strong>
+                <a href="mailto:info@kekhazingatlan.com">info@kekhazingatlan.com</a>
+              </div>
+            </div>
+            <div class="contact-item">
+              <div class="mini-icon">⌖</div>
+              <div>
+                <strong>Iroda</strong>
+                <span>2051 Biatorbágy, Horhos utca 4.</span>
+              </div>
+            </div>
+            <div class="contact-item">
+              <div class="mini-icon">⌘</div>
+              <div>
+                <strong>Weboldal</strong>
+                <a href="https://www.kekhazingatlan.com/" target="_blank" rel="noopener">www.kekhazingatlan.com</a>
+              </div>
+            </div>
+          </div>
+          <div class="contact-cta">
+            <a class="btn btn-primary" href="tel:+36703361109">Telefonálok</a>
+            <a class="btn btn-secondary" href="mailto:info@kekhazingatlan.com">Emailt írok</a>
+          </div>
+        </div>
+        <div class="contact-card">
+          <span class="eyebrow">Fontos oldalak</span>
+          <h2>A jelenlegi kínálat és további információk</h2>
+          <p class="lead">A meglévő weboldal fontos aloldalai továbbra is használhatók, amíg az új rendszer teljesen át nem veszi a szerepüket.</p>
+          <div class="feature-list">
+            <a class="feature" href="https://www.kekhazingatlan.com/" target="_blank" rel="noopener">
+              <div class="check">→</div>
+              <div>
+                <strong>Főoldal</strong>
+                <span>Általános bemutatkozás és szolgáltatási áttekintés.</span>
+              </div>
+            </a>
+            <a class="feature" href="https://www.kekhazingatlan.com/ertekbecsles" target="_blank" rel="noopener">
+              <div class="check">→</div>
+              <div>
+                <strong>Értékbecslés</strong>
+                <span>Mikor és miért érdemes értékbecslőhöz fordulni.</span>
+              </div>
+            </a>
+            <a class="feature" href="https://www.kekhazingatlan.com/elado-ingatlanok" target="_blank" rel="noopener">
+              <div class="check">→</div>
+              <div>
+                <strong>Eladó ingatlanok</strong>
+                <span>Aktuális eladó portfólió megtekintése.</span>
+              </div>
+            </a>
+            <a class="feature" href="https://www.kekhazingatlan.com/kiado-ingatlanok" target="_blank" rel="noopener">
+              <div class="check">→</div>
+              <div>
+                <strong>Kiadó ingatlanok</strong>
+                <span>Aktuális bérleti lehetőségek áttekintése.</span>
+              </div>
+            </a>
+            <a class="feature" href="https://www.kekhazingatlan.com/biatorbagy" target="_blank" rel="noopener">
+              <div class="check">→</div>
+              <div>
+                <strong>Biatorbágy</strong>
+                <span>Helyi területbemutató és lokális fókusz.</span>
+              </div>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div>KÉKHÁZ | Dudits Zsuzsanna ingatlanszakértő és értékbecslő</div>
+      <div>Telefon: <a href="tel:+36703361109">+36 70 336 1109</a> | Email: <a href="mailto:info@kekhazingatlan.com">info@kekhazingatlan.com</a></div>
+    </div>
+  </footer>
+</body>
+</html>
